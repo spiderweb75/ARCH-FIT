@@ -1,0 +1,1284 @@
+# 🔥 ULTIMATE SHOE WEBSITE PROMPT — FOR GOOGLE AI STUDIO (GEMINI)
+## Skechers Arch Fit | Dark Mode | Red Cinematic | Scroll-Driven Animation
+---
+
+> **IMPORTANT BEFORE YOU START:**
+> - **Template to choose in Google AI Studio Apps:** Select **"Blank HTML App"** or **"Custom Web App (Vanilla HTML/CSS/JS)"** — do NOT use React, Vue, or any framework template. Plain HTML + CSS + JS only. This ensures 100% control over scroll animations and canvas-based frame rendering. If there is a "Static Web App" or "Single Page App (HTML)" template, choose that one.
+> - **Image ZIP to use:** Download all 61 shoe frames from: `https://files.catbox.moe/g6bpph.zip` — extract them and host them in a folder named `frames/` alongside your `index.html`. The files are named `ezgif-frame-001.jpg` through `ezgif-frame-061.jpg`.
+> - **Videos:** You will be given 2 video files. Name them `video1.mp4` (the luxury sneaker commercial) and `video2.mp4` (the second video). Place them in the same folder as index.html.
+> - **NO AI-GENERATED IMAGES** — do not add any AI-generated placeholder images. Only use the provided frames and videos.
+> - **DO NOT** use any CDN-hosted placeholder images like picsum, unsplash, or lorempixel.
+> - **DO NOT** make an e-commerce store — this is a single luxury product showcase page.
+
+---
+
+## 🎯 PROJECT OVERVIEW
+
+Build a **world-class, cinematic, single-page product showcase website** for the **Skechers Arch Fit** sneaker. This is NOT a regular shoe website. Think Apple product pages meets Nike SNKRS meets a luxury watch brand like RIMOWA's website. The goal: when anyone opens this website, their jaw drops. Every scroll triggers something beautiful. Every section feels crafted. The shoe is the star.
+
+**Design Philosophy:** Dark luxury with blood-red cinematic lighting — matching exactly the mood of the shoe photography (black sneaker, deep black background, dramatic red-left-side lighting glow). Clean, confident, no clutter.
+
+---
+
+## 🎨 COMPLETE COLOR SYSTEM — USE EXACTLY THESE VALUES
+
+```
+--color-bg-deepest:     #000000;      /* Pure black, body background */
+--color-bg-dark:        #050505;      /* Sections background */
+--color-bg-panel:       #0a0a0a;      /* Card / panel backgrounds */
+--color-red-vivid:      #D10000;      /* Primary accent: CTA buttons, underlines, glows */
+--color-red-deep:       #8B0000;      /* Secondary red: hover states, borders */
+--color-red-glow:       rgba(209,0,0,0.18);  /* Red glow blur effects */
+--color-red-subtle:     rgba(209,0,0,0.07);  /* Very faint red tint backgrounds */
+--color-white-pure:     #FFFFFF;      /* Hero title text */
+--color-white-muted:    #E8E8E8;      /* Body text, descriptions */
+--color-white-dim:      #9A9A9A;      /* Labels, captions, meta text */
+--color-white-ghost:    rgba(255,255,255,0.06); /* Ghost borders, dividers */
+--color-navbar-bg:      rgba(0,0,0,0.72);  /* Navbar background with blur */
+```
+
+**NEVER USE** any other colors. No blue, no purple, no green, no orange, no grey backgrounds. Only black + red + white variants above.
+
+---
+
+## 🔤 TYPOGRAPHY SYSTEM — EXACT FONTS & COLORS
+
+Import these Google Fonts in the `<head>`:
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+```
+
+**Typography Rules:**
+
+| Role | Font | Weight | Color | Size |
+|---|---|---|---|---|
+| Hero Main Title ("ARCH FIT") | `Bebas Neue` | 400 | `#FFFFFF` | `clamp(80px, 14vw, 180px)` |
+| Hero Sub-Eyebrow ("SKECHERS PRESENTS") | `Space Grotesk` | 300 | `#D10000` | `clamp(11px, 1.2vw, 14px)` — letter-spacing: 0.35em |
+| Hero Tagline ("Built Different. Worn Forever.") | `Barlow` italic | 300 | `#E8E8E8` | `clamp(18px, 2.5vw, 28px)` |
+| Section Label / Eyebrow | `Space Grotesk` | 500 | `#D10000` | `12px` — ALL CAPS, letter-spacing: 0.4em |
+| Section Headline | `Bebas Neue` | 400 | `#FFFFFF` | `clamp(42px, 7vw, 90px)` |
+| Body Paragraph text | `Barlow` | 400 | `#E8E8E8` | `clamp(15px, 1.5vw, 18px)`, line-height: 1.75 |
+| Feature Card Title | `Space Grotesk` | 600 | `#FFFFFF` | `20px` |
+| Feature Card Body | `Barlow` | 300 | `#9A9A9A` | `15px` |
+| Number / Stat | `Bebas Neue` | 400 | `#D10000` | `clamp(52px, 7vw, 80px)` |
+| Stat Label | `Space Grotesk` | 400 | `#9A9A9A` | `13px` — letter-spacing: 0.2em |
+| Navbar Brand | `Bebas Neue` | 400 | `#FFFFFF` | `26px` |
+| Navbar Links | `Space Grotesk` | 400 | `#E8E8E8` | `13px` — letter-spacing: 0.12em |
+| Button text | `Space Grotesk` | 600 | `#FFFFFF` | `13px` — ALL CAPS, letter-spacing: 0.25em |
+| Mono / Technical labels | `DM Mono` | 400 | `#9A9A9A` | `11px` — for technical specs like "ARCH FIT™ TECHNOLOGY" |
+| Footer text | `Space Grotesk` | 300 | `#9A9A9A` | `13px` |
+
+---
+
+## 📐 FULL PAGE STRUCTURE — SECTION BY SECTION
+
+The page has **9 sections** in this exact order:
+
+```
+1. NAVBAR (fixed, top)
+2. HERO (full viewport, animated intro)
+3. SCROLL CANVAS ANIMATION (MAIN CENTERPIECE — the 61 frames)
+4. FEATURES / TECH BREAKDOWN (3 cards)
+5. VIDEO SHOWCASE (video1.mp4 fullscreen autoplay)
+6. STATS BAR (animated numbers)
+7. THE SOLE STORY (using late frames 035–061 showing exploded sole)
+8. SECOND VIDEO SECTION (video2.mp4)
+9. BUY CTA (order link)
+10. FOOTER
+```
+
+---
+
+## SECTION 1: NAVBAR
+
+**Position:** `position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;`
+**Background:** `rgba(0,0,0,0.72)` with `backdrop-filter: blur(20px) saturate(180%);`
+**Height:** `70px`
+**Border-bottom:** `1px solid rgba(255,255,255,0.06);`
+
+**Transition:** On page load, navbar slides down from `translateY(-100%)` to `translateY(0)` over `0.8s ease-out`, with `0.3s` delay. This animation uses CSS `@keyframes navbarSlideIn`.
+
+**Left side — Brand:**
+- Text: `ARCH FIT` in `Bebas Neue`, `26px`, color `#FFFFFF`
+- Next to it, a small red `™` superscript in `Space Grotesk` 10px, color `#D10000`
+
+**Center — Navigation Links (desktop only, hidden on mobile):**
+- Links: `STORY` · `TECHNOLOGY` · `FEEL` · `SOLE`
+- Font: `Space Grotesk` 400, `13px`, color `#E8E8E8`, letter-spacing `0.12em`
+- On hover: text color transitions to `#D10000` over `0.3s`, with a thin `1px` bottom underline in `#D10000` sliding in from left using `scaleX(0) → scaleX(1)` transform
+- Space each link `36px` apart
+
+**Right side — CTA Button:**
+- Text: `SHOP NOW` in `Space Grotesk` 600, `12px`, color `#FFFFFF`, letter-spacing `0.3em`
+- Button style: `border: 1px solid #D10000`, background `transparent`, padding `10px 24px`, no border-radius (0px — sharp corners for luxury feel)
+- On hover: background fills to `#D10000` over `0.3s ease`, with a box-shadow of `0 0 24px rgba(209,0,0,0.4)`
+- This button links to: `https://www.skechers.com/en-us/womens/sport/arch-fit/` (open in new tab)
+
+**Mobile Navbar:** On screens below `768px`, hide center links and show a hamburger icon made of 3 lines (2px height each, color `#FFFFFF`, width `22px`, gap `6px`). On click, a fullscreen menu overlays with `background: #000000`, opacity fade-in `0.4s`, showing all 4 nav links stacked vertically in `Bebas Neue` 48px with a red `—` dash before each link.
+
+---
+
+## SECTION 2: HERO
+
+**Full viewport:** `100vh`, `width: 100%`, `overflow: hidden`, `position: relative`
+**Background:** Pure `#000000`
+
+**Background animated element (IMPORTANT — creates the living background):**
+Create an animated radial gradient that breathes/pulses using CSS keyframes:
+```css
+@keyframes redBreath {
+  0%   { opacity: 0.55; transform: scale(1) translateX(-5%); }
+  50%  { opacity: 0.85; transform: scale(1.12) translateX(-3%); }
+  100% { opacity: 0.55; transform: scale(1) translateX(-5%); }
+}
+```
+Apply a `::before` pseudo-element on the hero with:
+- `background: radial-gradient(ellipse 65% 75% at 8% 60%, rgba(180,0,0,0.55) 0%, rgba(120,0,0,0.18) 40%, transparent 70%);`
+- `animation: redBreath 6s ease-in-out infinite;`
+- This creates the living red glow on the left side, exactly matching the red lighting in the shoe photos.
+
+**Also add a secondary subtle glow on the top-right:**
+- `background: radial-gradient(ellipse 40% 30% at 95% 10%, rgba(209,0,0,0.08) 0%, transparent 60%);`
+- No animation — static.
+
+**Add subtle animated noise/grain texture:**
+Create a second `::after` pseudo-element with inline SVG noise:
+```html
+<div class="hero-grain"></div>
+```
+```css
+.hero-grain {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+```
+
+**Hero shoe image:**
+- Use `ezgif-frame-001.jpg` as the hero image
+- Position: `position: absolute; right: -2%; bottom: 0;` — so it's right-aligned and anchored to the bottom
+- Width: `clamp(520px, 58vw, 900px)` — large, dramatic
+- On load, this image animates in: starts at `opacity: 0; transform: translateX(80px) scale(0.95)` → `opacity: 1; transform: translateX(0) scale(1)` — over `1.2s cubic-bezier(0.16, 1, 0.3, 1)` with `0.6s` delay
+- The image should feel like it's floating slightly — add a very subtle `float` animation:
+```css
+@keyframes shoeFloat {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+```
+Apply `animation: shoeFloat 5s ease-in-out infinite; animation-delay: 2s;` — starts after the entry animation finishes.
+
+**Hero text (left side, z-index 10):**
+Position: `position: absolute; left: clamp(24px, 8vw, 140px); top: 50%; transform: translateY(-50%);`
+
+Line 1 (eyebrow):
+- Text: `SKECHERS PRESENTS`
+- Font: `Space Grotesk` 300, `12px`, color `#D10000`, letter-spacing `0.4em`, ALL CAPS
+- Animates in: `opacity 0 → 1` over `0.6s`, delay `0.2s`
+
+Line 2 (main title):
+- Text: `ARCH`
+- Font: `Bebas Neue`, size: `clamp(80px, 14vw, 180px)`, color `#FFFFFF`
+- Then on the NEXT line:
+- Text: `FIT`
+- Font: `Bebas Neue`, same size, but this word has a `text-stroke` effect AND a red drop-shadow: `text-shadow: 0 0 80px rgba(209,0,0,0.6), 0 0 30px rgba(209,0,0,0.3);`
+- The word "FIT" also has its own CSS outline: `-webkit-text-stroke: 1px rgba(255,255,255,0.3);`
+- "ARCH" animates in: `opacity 0 → 1, translateY(40px) → translateY(0)` over `0.9s cubic-bezier(0.16,1,0.3,1)`, delay `0.4s`
+- "FIT" animates in same way, delay `0.55s`
+
+Line 3 (tagline below):
+- Text: `Built Different. Worn Forever.`
+- Font: `Barlow` italic 300, `clamp(16px, 2.2vw, 24px)`, color `#E8E8E8`
+- Animates in: `opacity 0 → 1`, delay `0.9s`, duration `0.8s`
+
+Line 4 (small technical label):
+- Text: `— ARCH FIT™ TECHNOLOGY · PODIATRIST CERTIFIED`
+- Font: `DM Mono`, `11px`, color `#9A9A9A`, letter-spacing `0.08em`
+- Animates in: `opacity 0 → 1`, delay `1.2s`
+
+**Scroll indicator (bottom center of hero):**
+- A small vertical animated line with the word `SCROLL` below it
+- Line: `2px wide, 40px tall`, color `#D10000`, with an animation where a white dot slides down the line infinitely:
+```css
+@keyframes scrollDot {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+```
+- Text `SCROLL`: `Space Grotesk` 300, `10px`, color `#9A9A9A`, letter-spacing `0.3em`, ALL CAPS
+- Position: `position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);`
+- This whole indicator fades out once the user scrolls past 100px (using JS `window.scrollY > 100 → opacity: 0`)
+
+---
+
+## SECTION 3: SCROLL CANVAS ANIMATION ⭐ (MOST IMPORTANT SECTION)
+
+This is the HEART of the website. Inspired by Apple's AirPods Pro and iPhone pages scroll animations.
+
+**How it works technically:**
+- The section has a tall height: `height: 600vh` — this creates 6 full screens of scroll distance
+- Inside it there is a `position: sticky; top: 0; height: 100vh;` container that sticks while the user scrolls through those 600vh
+- Inside the sticky container, there is a `<canvas>` element that draws the shoe frames frame-by-frame
+- As the user scrolls through the 600vh, the frame index increments from frame 1 to frame 61
+- This creates the illusion that scrolling "animates" the shoe
+
+**Exact JavaScript implementation — write this exactly:**
+```javascript
+// ============================================================
+// SCROLL CANVAS ANIMATION
+// ============================================================
+const canvas = document.getElementById('shoe-canvas');
+const ctx = canvas.getContext('2d');
+const frameCount = 61;
+const frames = [];
+let currentFrame = 0;
+
+// Set canvas size
+function setCanvasSize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+setCanvasSize();
+window.addEventListener('resize', () => {
+  setCanvasSize();
+  drawFrame(currentFrame);
+});
+
+// Preload all frames
+function getFramePath(index) {
+  const num = String(index + 1).padStart(3, '0');
+  return `frames/ezgif-frame-${num}.jpg`;
+}
+
+function preloadFrames() {
+  for (let i = 0; i < frameCount; i++) {
+    const img = new Image();
+    img.src = getFramePath(i);
+    frames.push(img);
+  }
+}
+preloadFrames();
+
+// Draw a specific frame centered and cover-fit on canvas
+function drawFrame(index) {
+  const img = frames[index];
+  if (!img || !img.complete || img.naturalWidth === 0) {
+    // Try to draw whenever the image loads
+    img.onload = () => drawFrame(index);
+    return;
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw dark background
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Cover-fit: scale the image to cover the entire canvas
+  const imgRatio = img.naturalWidth / img.naturalHeight;
+  const canvasRatio = canvas.width / canvas.height;
+  let drawW, drawH, drawX, drawY;
+  if (canvasRatio > imgRatio) {
+    drawW = canvas.width;
+    drawH = canvas.width / imgRatio;
+  } else {
+    drawH = canvas.height;
+    drawW = canvas.height * imgRatio;
+  }
+  drawX = (canvas.width - drawW) / 2;
+  drawY = (canvas.height - drawH) / 2;
+  ctx.drawImage(img, drawX, drawY, drawW, drawH);
+}
+
+// Scroll handler
+const scrollSection = document.getElementById('scroll-section');
+
+function onScroll() {
+  const scrollTop = window.scrollY;
+  const sectionTop = scrollSection.offsetTop;
+  const sectionHeight = scrollSection.offsetHeight;
+  const stickyHeight = window.innerHeight;
+  
+  const scrolled = scrollTop - sectionTop;
+  const maxScroll = sectionHeight - stickyHeight;
+  
+  const fraction = Math.max(0, Math.min(1, scrolled / maxScroll));
+  const frameIndex = Math.min(frameCount - 1, Math.floor(fraction * frameCount));
+  
+  if (frameIndex !== currentFrame) {
+    currentFrame = frameIndex;
+    requestAnimationFrame(() => drawFrame(currentFrame));
+  }
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Initial draw
+frames[0].onload = () => drawFrame(0);
+```
+
+**Canvas styling:**
+```css
+#scroll-section {
+  height: 600vh;
+  position: relative;
+  background: #000000;
+}
+.scroll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#shoe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+```
+
+**Overlay text that changes as you scroll (HUD text overlays):**
+On top of the canvas (z-index: 10), display text labels that fade in and out as different scroll percentage windows are reached:
+
+Use a `<div class="scroll-hud">` positioned `position: absolute` over the canvas. This div contains several child divs, each with a specific text. Use JS to check `fraction` and toggle `active` class:
+
+- **Fraction 0.00–0.15** (frames 1–9, side view with red glow):
+  - Left side: `SKECHERS` in `Bebas Neue` 14px, `#D10000`, letter-spacing 0.4em
+  - Bottom left: `PRECISION ENGINEERING` in `DM Mono` 11px, `#9A9A9A`
+  - Bottom right: `001 / 061` frame counter in `DM Mono` 11px, `#9A9A9A`
+
+- **Fraction 0.15–0.35** (frames 10–21, shoe starting to shift/shadow deeper):
+  - Top right corner: `ARCH FIT™` in `Space Grotesk` 500, `18px`, `#FFFFFF`, with a `0 0 20px rgba(209,0,0,0.5)` glow
+  - Below it: `Podiatrist-Certified Comfort` in `Barlow` italic 300, `15px`, `#E8E8E8`
+
+- **Fraction 0.35–0.55** (frames 22–34, shoe in dramatic lighting shift):
+  - Center bottom: A thin red horizontal line `2px, width 120px` with text `SOLE TECHNOLOGY REVEAL` in `DM Mono` 11px, `#D10000`, letter-spacing 0.25em, centered
+  - This text pulses: `animation: pulse 1.5s ease-in-out infinite` — opacity oscillates 0.5 → 1 → 0.5
+
+- **Fraction 0.55–0.80** (frames 34–49, exploded sole layers appearing):
+  - Right side, vertically centered: Three lines stacked:
+    - `RESPONSIVE AIR™` in `Space Grotesk` 600, `16px`, `#FFFFFF` — slides in from right `translateX(40px) → 0`
+    - `MEMORY FOAM INSOLE` in `Space Grotesk` 300, `14px`, `#E8E8E8`
+    - `ARCH FIT INSOLE` in `Space Grotesk` 300, `14px`, `#D10000`
+  - Left side: A vertical dotted line in `#D10000` with 3 labeled markers pointing to each sole layer (decorative — just visual lines, not interactive)
+
+- **Fraction 0.80–1.00** (frames 50–61, full exploded sole view):
+  - Large centered text (below the shoe imagery): `THE ANATOMY` in `Bebas Neue` `clamp(40px, 6vw, 72px)`, `#FFFFFF`
+  - Below it: `OF PERFECT FIT` — same font, but color `#D10000`
+  - Below that: `Barlow` italic 300, `16px`, `#9A9A9A`: `Three layers. One purpose. Unmatched support.`
+
+**Frame counter (always visible in scroll section):**
+- Top right of canvas: `[currentFrameIndex + 1] / 061` — updates every frame
+- Font: `DM Mono` 11px, color `#9A9A9A`
+- Separated from frame content with a thin `1px rgba(255,255,255,0.1)` bottom border below the top 60px area
+
+**Smooth scroll easing:** For ultra-smooth animation, implement lerp (linear interpolation) on the frame index so it doesn't jump:
+```javascript
+let targetFrame = 0;
+let displayFrame = 0;
+
+function animateFrames() {
+  displayFrame += (targetFrame - displayFrame) * 0.12; // lerp factor 0.12
+  const rounded = Math.round(displayFrame);
+  if (rounded !== currentFrame) {
+    currentFrame = rounded;
+    drawFrame(currentFrame);
+  }
+  requestAnimationFrame(animateFrames);
+}
+animateFrames();
+```
+
+---
+
+## SECTION 4: FEATURES / TECH BREAKDOWN
+
+**Background:** `#050505` — very slightly lighter than pure black for depth layering
+**Padding:** `120px 0` top and bottom
+**Width:** `max-width: 1240px; margin: 0 auto; padding-left: clamp(24px, 6vw, 80px); padding-right: clamp(24px, 6vw, 80px);`
+
+**Section eyebrow (top center):**
+- Text: `ENGINEERING EXCELLENCE`
+- Font: `Space Grotesk` 500, `12px`, `#D10000`, ALL CAPS, letter-spacing `0.4em`
+- Has a thin `1px solid #D10000` underline, `40px wide`, centered below the text, `8px gap`
+
+**Section headline (center):**
+- Text: `BUILT FOR` on first line, `REAL LIFE` on second line
+- Font: `Bebas Neue`, `clamp(56px, 8vw, 100px)`, `#FFFFFF`
+- `REAL LIFE` has a red text-shadow glow: `text-shadow: 0 0 60px rgba(209,0,0,0.4);`
+
+**Section sub-text (center below headline):**
+- `Barlow` 300, `clamp(15px, 1.5vw, 18px)`, `#9A9A9A`
+- Text: `Every detail of the Arch Fit is engineered to work with your body, not against it.`
+
+**Three feature cards — layout: `display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 72px;`**
+
+On mobile (below 768px): `grid-template-columns: 1fr;`
+
+**Card styling (all 3 identical base style):**
+```css
+.feature-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, transform 0.4s ease;
+}
+.feature-card:hover {
+  border-color: rgba(209,0,0,0.35);
+  transform: translateY(-6px);
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: #D10000;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+```
+
+**Card 1 — ARCH FIT™ INSOLE:**
+- Top: A red thin horizontal `24px` line (like a dash/accent) in `#D10000`, `2px` height, `margin-bottom: 28px`
+- Number: `01` in `DM Mono` 11px, `#D10000`, letter-spacing 0.3em
+- Title: `ARCH FIT™ INSOLE` in `Space Grotesk` 600, `20px`, `#FFFFFF`, `margin-top: 12px`
+- Body: `Barlow` 300, `15px`, `#9A9A9A`, `line-height: 1.8`
+  - Text: `Co-designed with podiatrists, the Arch Fit insole delivers targeted arch support that reduces foot fatigue from the first step.`
+- Bottom: A decorative SVG icon of a shoe insole cross-section — a simple flat arc shape, `stroke: #D10000`, `width: 48px`, `height: auto`, placed bottom-right of the card with `opacity: 0.2` as decorative watermark
+
+**Card 2 — MEMORY FOAM:**
+- Same base style
+- Number: `02`
+- Title: `MEMORY FOAM CUSHIONING`
+- Body: `High-density memory foam molds to the exact contours of your foot. Every stride is supported. Every landing is softened.`
+- Bottom decorative: An SVG foam-wave silhouette, same red+opacity style
+
+**Card 3 — ULTRA-LIGHT KNIT:**
+- Same base style
+- Number: `03`
+- Title: `ULTRA-LIGHT MESH UPPER`
+- Body: `The precision-woven mesh upper provides 360-degree breathability while locking your foot in a feather-light embrace.`
+- Bottom decorative: An SVG mesh-grid pattern, same red+opacity style
+
+**Card reveal animation on scroll:**
+Each card should be invisible (`opacity: 0; transform: translateY(50px)`) until it enters the viewport. Use `IntersectionObserver` with threshold `0.2` to add the class `.visible` when in view:
+```css
+.feature-card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1), border-color 0.4s ease;
+}
+.feature-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+Card 1 delay: `0s`, Card 2 delay: `0.15s`, Card 3 delay: `0.3s` (staggered)
+
+---
+
+## SECTION 5: VIDEO SHOWCASE (VIDEO 1)
+
+**This section uses `video1.mp4` — the luxury sneaker commercial**
+
+**Background:** `#000000`
+**Section structure:**
+```
+[Section eyebrow: "IN MOTION"]
+[Large headline: "EXPERIENCE THE ARCH FIT"]
+[Full-width video container]
+```
+
+**Section eyebrow:** Same style as previous — `Space Grotesk` 500, `12px`, `#D10000`, ALL CAPS, centered, letter-spacing 0.4em
+
+**Section headline:** `Bebas Neue`, `clamp(56px, 8vw, 96px)`, `#FFFFFF`, centered
+- The words `ARCH FIT` in this headline should be styled with the red glow: `color: #D10000; text-shadow: 0 0 40px rgba(209,0,0,0.5);`
+
+**Video container:**
+- `margin-top: 64px; position: relative; width: 100%; max-width: 1400px; margin-left: auto; margin-right: auto;`
+- A `1px solid rgba(255,255,255,0.08)` border around it
+- Inside: `<video>` element with `width: 100%; display: block; object-fit: cover;`
+- Video attributes: `autoplay muted loop playsinline`
+- The video has a subtle red vignette overlay: `::after` pseudo with `background: linear-gradient(to right, rgba(180,0,0,0.12) 0%, transparent 20%, transparent 80%, rgba(180,0,0,0.12) 100%); pointer-events: none; position: absolute; inset: 0;`
+
+**On mobile (below 768px):** the video is `aspect-ratio: 9/16` if the video is vertical, otherwise `aspect-ratio: 16/9`
+
+---
+
+## SECTION 6: STATS BAR
+
+**Background:** A bold red gradient bar — NOT a full section, just a `120px` tall horizontal band
+- `background: linear-gradient(135deg, #0a0000 0%, #200000 50%, #0a0000 100%);`
+- `border-top: 1px solid rgba(209,0,0,0.3); border-bottom: 1px solid rgba(209,0,0,0.3);`
+
+**Layout:** `display: flex; justify-content: space-around; align-items: center; max-width: 1240px; margin: 0 auto;`
+
+**4 stats, equally spaced:**
+
+Stat 1:
+- Number: `61` in `Bebas Neue`, `clamp(52px, 7vw, 80px)`, `#D10000`
+- Label: `PRECISION FRAMES` in `Space Grotesk` 400, `11px`, `#9A9A9A`, letter-spacing 0.2em, ALL CAPS
+
+Stat 2:
+- Number: `360°` in `Bebas Neue`, same size, `#FFFFFF`
+- Label: `BREATHABILITY` in same label style
+
+Stat 3:
+- Number: `3` in `Bebas Neue`, same size, `#D10000`
+- Label: `SOLE LAYERS` in same label style
+
+Stat 4:
+- Number: `#1` in `Bebas Neue`, same size, `#FFFFFF`
+- Label: `ARCH SUPPORT SYSTEM` in same label style
+
+**Each stat animates on scroll into view:** Numbers count up from 0 to their final value over `2s` using a `requestAnimationFrame` count-up animation. Trigger when section enters viewport via IntersectionObserver.
+
+**Dividers between stats:** A `1px solid rgba(255,255,255,0.08)` vertical line between each stat pair (3 dividers total)
+
+**On mobile (below 768px):** `display: grid; grid-template-columns: 1fr 1fr; gap: 0;` — 2x2 grid, with grid lines instead of flex dividers
+
+---
+
+## SECTION 7: THE SOLE STORY
+
+**This section showcases frames 035–061 (the exploded sole reveal) as static featured images**
+
+**Background:** `#000000`
+**Padding:** `140px 0`
+
+**Layout:** Two-column on desktop, one column on mobile
+
+**Left column (text):**
+- Section eyebrow: `THE SOLE STORY`
+- Headline line 1: `THREE` — `Bebas Neue`, `clamp(64px, 10vw, 130px)`, `#FFFFFF`
+- Headline line 2: `LAYERS,` — same font/size, `#FFFFFF`
+- Headline line 3: `ONE SOUL` — same font/size, `#D10000`, with red glow text-shadow
+- Below: Body paragraph in `Barlow` 300, `17px`, `#9A9A9A`: `The Arch Fit Insole, Memory Foam layer, and Air-Cooled Goga Mat™ outsole work in perfect harmony. Pull them apart and see how three engineered components create one perfect feeling.`
+- Below paragraph: A horizontal thin red line `80px long, 1px, #D10000` as a divider
+- Below that: Three mini feature rows:
+  - Row 1: `–` red dash + `ARCH FIT™ INSOLE LAYER` in `Space Grotesk` 500, `14px`, `#FFFFFF`
+  - Row 2: `–` red dash + `MEMORY FOAM MID-LAYER` in `Space Grotesk` 500, `14px`, `#FFFFFF`
+  - Row 3: `–` red dash + `AIR-COOLED OUTSOLE` in `Space Grotesk` 500, `14px`, `#FFFFFF`
+  - Each row appears with a `0.2s` stagger delay on scroll via IntersectionObserver
+  - On hover each row, a thin `#D10000 1px` underline slides in
+
+**Right column (image):**
+- Display `ezgif-frame-050.jpg` as the main image here (exploded sole view is dramatic)
+- `width: 100%; border: 1px solid rgba(255,255,255,0.06);`
+- On hover: a very faint `box-shadow: 0 0 60px rgba(209,0,0,0.2)` appears over `0.5s`
+- Below that, a row of 3 smaller thumbnail images: `ezgif-frame-040.jpg`, `ezgif-frame-045.jpg`, `ezgif-frame-055.jpg`
+- Thumbnails: `width: calc(33% - 8px)`, `border: 1px solid rgba(255,255,255,0.06)`, on hover `border-color: #D10000` transition `0.3s`
+
+**Left column text reveal:** On scroll entry, left column slides in from `translateX(-60px)` to `translateX(0)`, opacity `0→1`. Right column slides from `translateX(60px)` to `translateX(0)`, opacity `0→1`. Both over `1s cubic-bezier(0.16,1,0.3,1)`.
+
+---
+
+## SECTION 8: SECOND VIDEO SECTION (VIDEO 2)
+
+**This section uses `video2.mp4`**
+
+**Full-width, cinematic presentation:**
+
+**Background:** `#000000`
+**Padding:** `80px 0`
+
+**Layout:** Center-aligned, full-bleed video with dramatic framing
+
+**Above video — text center-aligned:**
+- Eyebrow: `CRAFTED FOR CHAMPIONS`
+- Headline: `FEEL IT` on one line — `Bebas Neue`, `clamp(64px, 12vw, 160px)`, `#FFFFFF`
+- Below: `BEFORE YOU WEAR IT` — same font, same size, but `color: #D10000`, `text-shadow: 0 0 80px rgba(209,0,0,0.5)`
+- Tagline below: `Barlow` italic, `18px`, `#9A9A9A`: `Some shoes you try on. The Arch Fit tries to understand you.`
+
+**Video presentation:**
+- Full width (`width: 100%`), `max-height: 90vh`, `object-fit: cover`
+- `autoplay muted loop playsinline`
+- The video plays inside a container with slight `padding: 0 clamp(0px, 4vw, 48px)` on larger screens
+- Above and below the video: `2px solid rgba(209,0,0,0.25)` lines as film-strip borders
+- On the left and right edge of the video frame, small decorative `[  ]` corner markers in `#D10000` (CSS borders only, no images) — `position: absolute`, 20px × 20px each corner, `border-top: 2px solid #D10000; border-left: 2px solid #D10000` for top-left, etc.
+
+---
+
+## SECTION 9: BUY CTA SECTION
+
+**Background:** Pure `#000000` with the animated red radial glow breath (same as hero):
+- `background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(180,0,0,0.22) 0%, transparent 65%);` as a static overlay
+
+**Height:** Minimum `80vh`, centered content
+
+**Layout:** Fully centered, all elements center-aligned
+
+**Visual element above headline:**
+- Display `ezgif-frame-001.jpg` — the clean side-view hero shot
+- `width: clamp(280px, 40vw, 560px)`
+- Floating animation (same as hero shoe): `animation: shoeFloat 5s ease-in-out infinite`
+- On hover: `transform: scale(1.04)`, with a `0 0 80px rgba(209,0,0,0.35)` box-shadow spread, transition `0.5s`
+
+**Headline:**
+- `Bebas Neue`, `clamp(56px, 9vw, 120px)`, `#FFFFFF`
+- Line 1: `READY TO`
+- Line 2: `FEEL THE` — with red glow: `color: #D10000; text-shadow: 0 0 60px rgba(209,0,0,0.5);`
+- Line 3: `DIFFERENCE?`
+
+**Sub-text:**
+- `Barlow` 300, `18px`, `#9A9A9A`
+- `The Arch Fit. Not just a shoe — a statement.`
+
+**CTA Button (THE main button):**
+- Text: `SHOP THE ARCH FIT`
+- Font: `Space Grotesk` 600, `13px`, `#FFFFFF`, letter-spacing 0.3em, ALL CAPS
+- Style: `background: #D10000; border: none; padding: 20px 56px; cursor: pointer; position: relative; overflow: hidden;`
+- Sharp corners: `border-radius: 0`
+- On hover: 
+  - Background shifts to `#8B0000`
+  - `box-shadow: 0 0 0 2px #D10000, 0 0 40px rgba(209,0,0,0.5)`
+  - A `::before` pseudo slides from left: `background: rgba(255,255,255,0.08); transform: translateX(-100%) skewX(-20deg) → translateX(200%); transition 0.6s;` — this is a shimmer/shine sweep effect
+- Links to: `https://www.skechers.com/en-us/mens/sport/arch-fit/` target `_blank`
+- Below the button, small text: `Explore the full range at Skechers.com` in `DM Mono` 11px, `#9A9A9A`
+
+**Under the button — a thin red line:** `80px wide, 2px, #D10000`, centered, with `margin-top: 48px`
+
+---
+
+## SECTION 10: FOOTER
+
+**Background:** `#000000`
+**Border-top:** `1px solid rgba(255,255,255,0.06)`
+**Padding:** `60px clamp(24px, 6vw, 80px)`
+
+**Layout:** `display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;`
+On mobile: `grid-template-columns: 1fr;`
+
+**Column 1 — Brand:**
+- Brand name: `ARCH FIT™` in `Bebas Neue` 26px, `#FFFFFF`
+- Below: `Barlow` 300, `14px`, `#9A9A9A`: `A Skechers Innovation. Designed with podiatrists for the ultimate in arch support and everyday performance.`
+- Below: Small `DM Mono` 11px, `#D10000`: `PODIATRIST CERTIFIED · ARCH FIT TECHNOLOGY`
+
+**Column 2 — Links (title: EXPLORE):**
+- Title: `Space Grotesk` 500, `12px`, `#D10000`, letter-spacing 0.3em
+- Links in `Space Grotesk` 400, `13px`, `#9A9A9A`:
+  - Story
+  - Technology
+  - The Sole
+  - Shop Now
+- On hover: `color: #FFFFFF`, transition `0.3s`
+
+**Column 3 — Shop (title: SHOP):**
+- Title same style
+- Link: `Skechers.com` → `https://www.skechers.com/en-us/category/arch-fit/` — in `Space Grotesk` 400, `13px`, `#9A9A9A`, hover `#D10000`
+
+**Footer Bottom bar:**
+- `border-top: 1px solid rgba(255,255,255,0.04); margin-top: 48px; padding-top: 24px;`
+- Left: `© 2025 Arch Fit Experience. Product by Skechers.` in `Space Grotesk` 300, `11px`, `#9A9A9A`
+- Right: `BUILT WITH PASSION` in `DM Mono` 11px, `#D10000`, letter-spacing 0.3em
+
+---
+
+## 🎬 ANIMATION MASTER LIST — IMPLEMENT ALL OF THESE
+
+Every single animation must be implemented. Here is the complete list:
+
+### CSS Keyframe Animations (define these in `<style>` in `<head>`):
+
+1. **`navbarSlideIn`** — navbar slides down from above on page load
+2. **`redBreath`** — hero background red glow pulses and breathes (6s infinite)
+3. **`shoeFloat`** — hero shoe and CTA shoe float up/down gently (5s infinite)
+4. **`scrollDot`** — white dot slides down the scroll indicator line (2s infinite)
+5. **`pulse`** — opacity pulses 0.5→1→0.5 (1.5s infinite) for scroll HUD text labels
+6. **`shimmer`** — button shine sweep (triggered on hover, not looping)
+7. **`fadeSlideUp`** — generic: `opacity 0→1, translateY(30px)→translateY(0)` — reusable for text reveals
+8. **`fadeSlideLeft`** — `opacity 0→1, translateX(60px)→translateX(0)` — for right-to-left reveals
+9. **`fadeSlideRight`** — `opacity 0→1, translateX(-60px)→translateX(0)` — left-to-right reveals
+10. **`countUp`** — stats section number count-up (via requestAnimationFrame JS, not CSS)
+11. **`lineReveal`** — `scaleX(0)→scaleX(1)` from left, for underline reveals
+12. **`cardHoverGlow`** — feature card red-top-line slide on hover (`scaleX(0)→1`)
+
+### JavaScript IntersectionObserver animations (add `.visible` class on entry):
+
+Use this observer pattern:
+```javascript
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target); // only trigger once
+    }
+  });
+}, { threshold: 0.15 });
+
+// Apply to all these elements:
+document.querySelectorAll('.feature-card, .section-headline, .section-eyebrow, .stat-item, .sole-left, .sole-right, .tech-row').forEach(el => observer.observe(el));
+```
+
+Base invisible state for all observed elements:
+```css
+.section-headline, .section-eyebrow, .stat-item, .tech-row {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.sole-left { opacity: 0; transform: translateX(-60px); transition: opacity 1s ease, transform 1s cubic-bezier(0.16,1,0.3,1); }
+.sole-right { opacity: 0; transform: translateX(60px); transition: opacity 1s ease, transform 1s cubic-bezier(0.16,1,0.3,1); }
+.visible { opacity: 1 !important; transform: translate(0, 0) !important; }
+```
+
+---
+
+## 🌟 BACKGROUND LIVING EFFECTS (Apply globally)
+
+Beyond the hero, the entire page should feel alive. Apply these:
+
+**Floating particles (subtle, canvas-based):**
+Add a secondary fixed `<canvas id="particles-bg">` covering the entire page viewport at `position: fixed; inset: 0; z-index: 0; pointer-events: none;`. Draw 40 tiny particles that slowly float upward and fade:
+```javascript
+const particlesCanvas = document.getElementById('particles-bg');
+const pCtx = particlesCanvas.getContext('2d');
+particlesCanvas.width = window.innerWidth;
+particlesCanvas.height = window.innerHeight;
+
+const particles = Array.from({ length: 40 }, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.5 + 0.3,
+  speed: Math.random() * 0.4 + 0.15,
+  opacity: Math.random() * 0.15 + 0.03,
+  drift: (Math.random() - 0.5) * 0.3
+}));
+
+function animateParticles() {
+  pCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+  particles.forEach(p => {
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(209, 0, 0, ${p.opacity})`;
+    pCtx.fill();
+    p.y -= p.speed;
+    p.x += p.drift;
+    if (p.y < -5) { p.y = window.innerHeight + 5; p.x = Math.random() * window.innerWidth; }
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+```
+
+**All content sections must have `position: relative; z-index: 1` to appear above the particles canvas.**
+
+---
+
+## 📱 RESPONSIVE RULES
+
+**Breakpoints:**
+- Desktop: `>= 1024px` — full layout as described
+- Tablet: `768px–1023px` — reduce font sizes by ~20%, 2-column grids become 1-column, hero shoe image is `70vw` max
+- Mobile: `< 768px` — all text fully centered, hero shoe image is `100vw` bottom, text is stacked, navbar hamburger shows, stats grid is 2x2
+
+**Mobile hero:** On mobile, the shoe image sits at the bottom of the hero section, centered, and the text is above it (stacked vertically, all centered). The hero height becomes `100svh` (use safe viewport height).
+
+**Touch scroll canvas:** The scroll canvas animation works identically on mobile. The `600vh` scroll distance means the user scrolls through the animation naturally on phone too.
+
+---
+
+## ⚡ PERFORMANCE REQUIREMENTS
+
+1. **Preload all 61 frames** as soon as the page loads — do not lazy-load the frames. Use the preload loop exactly as shown in the JavaScript section.
+2. **Use `requestAnimationFrame`** for all canvas drawing — never `setTimeout` or `setInterval` for animation.
+3. **Passive scroll listener:** Always use `{ passive: true }` on scroll event listeners.
+4. **`will-change: transform`** on animated elements: hero shoe image, feature cards, canvas.
+5. **Reduce motion:** Respect `prefers-reduced-motion`. If the user has it enabled, disable the floating animation and particle system, and skip the scroll canvas animation (just show frame 001 as a static image).
+6. **Font display:** Use `font-display: swap` (handled by Google Fonts `display=swap` parameter already in the import URL).
+7. **All images should have `loading="lazy"`** EXCEPT the hero image (frame 001) and the canvas frames — those must preload eagerly.
+
+---
+
+## 📋 HTML SKELETON STRUCTURE
+
+The entire page is a single `index.html`. Here is the exact HTML structure to follow:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Skechers Arch Fit — Podiatrist-certified arch support in a sleek, ultra-light design.">
+  <title>ARCH FIT™ — Skechers</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ALL CSS GOES HERE */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #000000; color: #E8E8E8; overflow-x: hidden; }
+    /* ... all the CSS described above ... */
+  </style>
+</head>
+<body>
+  <!-- Fixed Particles Background -->
+  <canvas id="particles-bg"></canvas>
+
+  <!-- 1. NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-brand">ARCH FIT<sup>™</sup></div>
+    <div class="nav-links">
+      <a href="#story">STORY</a>
+      <a href="#technology">TECHNOLOGY</a>
+      <a href="#feel">FEEL</a>
+      <a href="#sole">SOLE</a>
+    </div>
+    <button class="nav-cta" onclick="window.open('https://www.skechers.com/en-us/womens/sport/arch-fit/','_blank')">SHOP NOW</button>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" aria-hidden="true">
+    <button id="mobile-menu-close">✕</button>
+    <nav>
+      <a href="#story">— STORY</a>
+      <a href="#technology">— TECHNOLOGY</a>
+      <a href="#feel">— FEEL</a>
+      <a href="#sole">— SOLE</a>
+    </nav>
+  </div>
+
+  <!-- 2. HERO -->
+  <section id="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">SKECHERS PRESENTS</p>
+      <h1 class="hero-title">
+        <span class="title-arch">ARCH</span>
+        <span class="title-fit">FIT</span>
+      </h1>
+      <p class="hero-tagline"><em>Built Different. Worn Forever.</em></p>
+      <p class="hero-mono">— ARCH FIT™ TECHNOLOGY · PODIATRIST CERTIFIED</p>
+    </div>
+    <img src="frames/ezgif-frame-001.jpg" class="hero-shoe" alt="Skechers Arch Fit sneaker">
+    <div class="scroll-indicator">
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- 3. SCROLL CANVAS ANIMATION -->
+  <section id="scroll-section">
+    <div class="scroll-sticky">
+      <canvas id="shoe-canvas"></canvas>
+      <!-- HUD overlays -->
+      <div class="scroll-hud" id="scroll-hud">
+        <div class="hud-layer" id="hud-0">
+          <span class="hud-brand">SKECHERS</span>
+          <span class="hud-bottom-left">PRECISION ENGINEERING</span>
+          <span class="hud-frame-counter" id="frame-counter">001 / 061</span>
+        </div>
+        <div class="hud-layer" id="hud-1">
+          <div class="hud-tech-label">
+            <span class="hud-tech-title">ARCH FIT™</span>
+            <span class="hud-tech-sub">Podiatrist-Certified Comfort</span>
+          </div>
+        </div>
+        <div class="hud-layer" id="hud-2">
+          <div class="hud-center-reveal">
+            <div class="hud-center-line"></div>
+            <span>SOLE TECHNOLOGY REVEAL</span>
+          </div>
+        </div>
+        <div class="hud-layer" id="hud-3">
+          <div class="hud-layers-right">
+            <span class="hl-title">RESPONSIVE AIR™</span>
+            <span class="hl-sub">MEMORY FOAM INSOLE</span>
+            <span class="hl-sub hl-red">ARCH FIT INSOLE</span>
+          </div>
+        </div>
+        <div class="hud-layer" id="hud-4">
+          <div class="hud-anatomy">
+            <span class="hud-anatomy-title">THE ANATOMY</span>
+            <span class="hud-anatomy-sub">OF PERFECT FIT</span>
+            <span class="hud-anatomy-body"><em>Three layers. One purpose. Unmatched support.</em></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FEATURES / TECH -->
+  <section id="technology">
+    <div class="section-inner">
+      <p class="section-eyebrow">ENGINEERING EXCELLENCE</p>
+      <h2 class="section-headline">BUILT FOR<br>REAL LIFE</h2>
+      <p class="section-sub">Every detail of the Arch Fit is engineered to work with your body, not against it.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-num">01</span>
+          <h3 class="card-title">ARCH FIT™ INSOLE</h3>
+          <p class="card-body">Co-designed with podiatrists, the Arch Fit insole delivers targeted arch support that reduces foot fatigue from the first step.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-num">02</span>
+          <h3 class="card-title">MEMORY FOAM CUSHIONING</h3>
+          <p class="card-body">High-density memory foam molds to the exact contours of your foot. Every stride is supported. Every landing is softened.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-num">03</span>
+          <h3 class="card-title">ULTRA-LIGHT MESH UPPER</h3>
+          <p class="card-body">The precision-woven mesh upper provides 360-degree breathability while locking your foot in a feather-light embrace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VIDEO 1 -->
+  <section id="story">
+    <div class="section-inner">
+      <p class="section-eyebrow">IN MOTION</p>
+      <h2 class="section-headline">EXPERIENCE THE <span class="red-text">ARCH FIT</span></h2>
+    </div>
+    <div class="video-container">
+      <div class="video-corners">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+      <video src="video1.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </section>
+
+  <!-- 6. STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num" data-target="61">0</span>
+        <span class="stat-label">PRECISION FRAMES</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="360" data-suffix="°">0°</span>
+        <span class="stat-label">BREATHABILITY</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="3">0</span>
+        <span class="stat-label">SOLE LAYERS</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-prefix="#" data-target="1">#0</span>
+        <span class="stat-label">ARCH SUPPORT SYSTEM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. SOLE STORY -->
+  <section id="sole">
+    <div class="section-inner sole-layout">
+      <div class="sole-left">
+        <p class="section-eyebrow">THE SOLE STORY</p>
+        <h2 class="section-headline">THREE<br>LAYERS,<br><span class="red-text">ONE SOUL</span></h2>
+        <p class="sole-body">The Arch Fit Insole, Memory Foam layer, and Air-Cooled Goga Mat™ outsole work in perfect harmony. Pull them apart and see how three engineered components create one perfect feeling.</p>
+        <div class="sole-divider"></div>
+        <div class="tech-row"><span class="tech-dash">—</span><span>ARCH FIT™ INSOLE LAYER</span></div>
+        <div class="tech-row"><span class="tech-dash">—</span><span>MEMORY FOAM MID-LAYER</span></div>
+        <div class="tech-row"><span class="tech-dash">—</span><span>AIR-COOLED OUTSOLE</span></div>
+      </div>
+      <div class="sole-right">
+        <img src="frames/ezgif-frame-050.jpg" alt="Exploded sole view" class="sole-main-img">
+        <div class="sole-thumbs">
+          <img src="frames/ezgif-frame-040.jpg" alt="Sole detail" class="sole-thumb">
+          <img src="frames/ezgif-frame-045.jpg" alt="Sole detail" class="sole-thumb">
+          <img src="frames/ezgif-frame-055.jpg" alt="Sole detail" class="sole-thumb">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. VIDEO 2 -->
+  <section id="feel">
+    <div class="section-inner" style="text-align:center;">
+      <p class="section-eyebrow">CRAFTED FOR CHAMPIONS</p>
+      <h2 class="section-headline">FEEL IT<br><span class="red-text">BEFORE YOU WEAR IT</span></h2>
+      <p class="section-tagline"><em>Some shoes you try on. The Arch Fit tries to understand you.</em></p>
+    </div>
+    <div class="video-container video2-container">
+      <div class="video-corners">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+      </div>
+      <video src="video2.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </section>
+
+  <!-- 9. BUY CTA -->
+  <section id="cta-section">
+    <div class="cta-inner">
+      <img src="frames/ezgif-frame-001.jpg" alt="Skechers Arch Fit" class="cta-shoe">
+      <h2 class="cta-headline">READY TO<br><span class="red-text">FEEL THE</span><br>DIFFERENCE?</h2>
+      <p class="cta-sub">The Arch Fit. Not just a shoe — a statement.</p>
+      <button class="cta-btn" onclick="window.open('https://www.skechers.com/en-us/mens/sport/arch-fit/','_blank')">
+        SHOP THE ARCH FIT
+      </button>
+      <p class="cta-footnote">Explore the full range at Skechers.com</p>
+      <div class="cta-line"></div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 class="footer-title">ARCH FIT™</h3>
+        <p>A Skechers Innovation. Designed with podiatrists for the ultimate in arch support and everyday performance.</p>
+        <span class="footer-mono">PODIATRIST CERTIFIED · ARCH FIT TECHNOLOGY</span>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">EXPLORE</h4>
+        <a href="#story">Story</a>
+        <a href="#technology">Technology</a>
+        <a href="#sole">The Sole</a>
+        <a href="#cta-section">Shop Now</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">SHOP</h4>
+        <a href="https://www.skechers.com/en-us/category/arch-fit/" target="_blank">Skechers.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Arch Fit Experience. Product by Skechers.</span>
+      <span class="footer-right-mono">BUILT WITH PASSION</span>
+    </div>
+  </footer>
+
+  <!-- All JavaScript goes here in <script> tags -->
+  <script>
+    /* ALL JAVASCRIPT FROM THE SCROLL SECTION + PARTICLES + OBSERVERS + STATS COUNTER */
+  </script>
+</body>
+</html>
+```
+
+---
+
+## 🔧 ADDITIONAL FINE DETAILS — DO NOT SKIP ANY OF THESE
+
+1. **Custom scrollbar:** Style the scrollbar for Webkit browsers:
+```css
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #D10000; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #8B0000; }
+```
+
+2. **Text selection color:**
+```css
+::selection { background: rgba(209,0,0,0.35); color: #FFFFFF; }
+```
+
+3. **Link styling (all `<a>` tags):**
+```css
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid #D10000; outline-offset: 3px; }
+```
+
+4. **Section smooth scroll targets:** Every section that has an `id` used in navbar links should be offset by the navbar height:
+```css
+section[id], div[id] {
+  scroll-margin-top: 70px;
+}
+```
+
+5. **Cursor:** Custom cursor for desktop — a small `8px` red dot that follows the mouse:
+```css
+* { cursor: none; }
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: #D10000;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(209,0,0,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.18s ease;
+}
+```
+```javascript
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px';
+  dot.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('button, a, .feature-card, .sole-thumb').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.transform = 'translate(-50%,-50%) scale(1.8)';
+    ring.style.borderColor = '#D10000';
+    ring.style.background = 'rgba(209,0,0,0.08)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.background = 'transparent';
+    ring.style.borderColor = 'rgba(209,0,0,0.5)';
+  });
+});
+```
+Add `<div class="cursor-dot"></div><div class="cursor-ring"></div>` at the very top of `<body>`. On mobile (touch devices), disable the custom cursor: `@media (hover: none) { .cursor-dot, .cursor-ring { display: none; } * { cursor: auto; } }`
+
+6. **Page load screen:**
+A fullscreen loading overlay that shows while frames preload:
+```html
+<div id="loader">
+  <div class="loader-content">
+    <span class="loader-brand">ARCH FIT™</span>
+    <div class="loader-bar-track">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <span class="loader-percent" id="loader-percent">0%</span>
+  </div>
+</div>
+```
+```css
+#loader {
+  position: fixed; inset: 0; z-index: 999999;
+  background: #000000;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.8s ease;
+}
+.loader-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px; color: #FFFFFF;
+  letter-spacing: 0.1em;
+  display: block; margin-bottom: 32px; text-align: center;
+}
+.loader-bar-track {
+  width: 240px; height: 1px; background: rgba(255,255,255,0.1);
+  margin: 0 auto;
+}
+.loader-bar {
+  height: 1px; background: #D10000;
+  width: 0%; transition: width 0.1s linear;
+}
+.loader-percent {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: #9A9A9A; letter-spacing: 0.3em;
+  display: block; text-align: center; margin-top: 16px;
+}
+```
+JavaScript: Track how many of the 61 images have loaded. Update the bar and percent. When all 61 frames are loaded (or after 4s timeout, whichever is first), add `opacity: 0` to `#loader` then after 0.8s set `display: none`.
+
+7. **Navbar scroll behavior:** When user scrolls down more than `50px`, add class `.scrolled` to navbar:
+```css
+nav.scrolled {
+  background: rgba(0,0,0,0.92);
+  border-bottom-color: rgba(209,0,0,0.15);
+}
+```
+Transition `background 0.5s ease` on the navbar.
+
+8. **Active section tracking:** As user scrolls, detect which section is in view and add `.active` class to the corresponding nav link — the active nav link gets `color: #D10000`.
+
+9. **Image aspect ratio protection:** All images should have `aspect-ratio: 16/9` set or `width: 100%; height: auto` to prevent layout shift during load.
+
+---
+
+## 🗂️ FILE FOLDER STRUCTURE
+
+When setting up in Google AI Studio, the files should be organized exactly like this:
+```
+project/
+├── index.html          ← The entire website (all HTML, CSS, JS in one file)
+├── frames/
+│   ├── ezgif-frame-001.jpg
+│   ├── ezgif-frame-002.jpg
+│   ├── ... (all 61 frames)
+│   └── ezgif-frame-061.jpg
+├── video1.mp4          ← The luxury sneaker commercial video
+└── video2.mp4          ← The second video
+```
+
+**To get the frames:** Download the zip from `https://files.catbox.moe/g6bpph.zip`, extract it, and all 61 JPG files go in the `frames/` folder.
+
+**IMPORTANT:** In Google AI Studio Apps, you will need to upload these files to the project. Upload all 61 frames + 2 videos before running the app.
+
+---
+
+## ⚠️ CRITICAL RULES — NEVER BREAK THESE
+
+1. **NEVER** add any AI-generated images, placeholder images, or stock images. If an image is needed and not provided, leave the slot empty or comment it out — do NOT fill it with a placeholder.
+2. **NEVER** change the color palette. No blues, greens, purples, grays, or creams. ONLY the exact hex values in the color system at the top of this prompt.
+3. **NEVER** add an ordering system, color selector, size picker, cart, or any e-commerce functionality. The one and only action is the `SHOP NOW` button pointing to the Skechers website link.
+4. **NEVER** add a background image or texture that you generate — only the CSS radial gradients and the SVG noise grain described above.
+5. **NEVER** use any framework (no React, Vue, Angular, Bootstrap, Tailwind). Only vanilla HTML + CSS + JavaScript.
+6. **NEVER** use localStorage, sessionStorage, or cookies.
+7. **NEVER** make the font too small to read. Minimum font size for any visible text: `11px`.
+8. **ALWAYS** include the scroll canvas animation — it is the most important feature of this website and it cannot be skipped or simplified.
+9. **ALWAYS** preload all 61 frames. Do not lazy-load them.
+10. **ALWAYS** use the exact font families specified. Do not substitute or omit any.
+11. **ALWAYS** keep the background dark. Do not lighten any section background above `#111111`.
+12. **The custom cursor must be hidden on mobile/touch devices** — only show on desktop/mouse devices.
+13. **Do not add any social media links, share buttons, or icons.**
+14. **Do not add testimonials, reviews, or star ratings.**
+15. **Do not add a newsletter signup or email capture form.**
+
+---
+
+## 🎯 FINAL QUALITY CHECK — BEFORE DELIVERING
+
+Before considering the website complete, verify ALL of the following are working:
+
+- [ ] Navbar slides in on load, has blur backdrop, highlights active section
+- [ ] Hero background red glow is breathing/pulsing
+- [ ] Shoe image in hero is floating
+- [ ] Scroll indicator arrow is animating
+- [ ] Scroll canvas plays all 61 frames smoothly as user scrolls
+- [ ] HUD text overlays appear and disappear at the right scroll fractions
+- [ ] Frame counter updates in real time
+- [ ] Feature cards are invisible on load and reveal with stagger on scroll
+- [ ] Card hover effect shows red top line sliding in
+- [ ] Video 1 autoplays, looped, muted
+- [ ] Stats numbers count up from zero when they enter viewport
+- [ ] Sole section left/right sides slide in from their respective directions
+- [ ] Thumbnail hover shows red border
+- [ ] Video 2 autoplays, looped, muted
+- [ ] CTA shoe image is floating, glow appears on hover
+- [ ] CTA button shimmer effect works on hover
+- [ ] Custom cursor dot and ring follow mouse precisely
+- [ ] Cursor ring enlarges on hoverable elements
+- [ ] Loading screen shows progress bar and fades out when ready
+- [ ] Red floating particles are visible globally in the background
+- [ ] Custom scrollbar is red
+- [ ] Text selection is red
+- [ ] Mobile hamburger menu opens fullscreen overlay
+- [ ] All breakpoints look good at 375px, 768px, 1024px, 1440px
+- [ ] Reduced motion preference is respected
+
+---
+
+*This website should make anyone who sees it stop and say: "Wow. I need these shoes."*
+*Every scroll. Every hover. Every glance. It should feel premium, cinematic, and alive.*
+*The black-and-red palette directly mirrors the shoe's own photography — the website is an extension of the shoe itself.*
